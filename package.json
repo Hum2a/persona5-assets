@@ -4,6 +4,11 @@
   "description": "Persona 5 asset manifest, query API and CLI. Asset files are downloaded from a private, licence-gated store (personal use only).",
   "license": "SEE LICENSE IN LICENSE",
   "author": "Humza Butt",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hum2a/persona5-assets.git"
+  },
+  "homepage": "https://personaassets.humza.website",
   "main": "index.js",
   "module": "index.mjs",
   "types": "index.d.ts",
