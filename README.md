@@ -126,7 +126,7 @@ Every download is SHA-256-checked against the manifest. Matching files already o
 ```text
 persona5-assets list  [filters] [--json] [--paths]
 persona5-assets pull  <dest> [filters] [--flat] [--extract-models] [--dry-run]
-                      [--concurrency <n>] [--quiet] [--key] [--url]
+                      [--concurrency <n>] [--quiet] [--key <key>] [--url <baseUrl>]
 persona5-assets copy  <dest> [filters] …   # local cache only
 persona5-assets info  <id|path|filename>
 persona5-assets games | characters | categories

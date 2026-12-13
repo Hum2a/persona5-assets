@@ -11,8 +11,14 @@ export default defineConfig({
   head: [
     ['meta', { name: 'robots', content: 'noindex, nofollow' }],
     ['meta', { name: 'theme-color', content: '#c8102e' }],
-    ['link', { rel: 'canonical', href: 'https://personaassets.humza.website/' }],
   ],
+  transformHead({ pageData }) {
+    const path = pageData.relativePath === 'index.md'
+      ? '/'
+      : `/${pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')}`;
+    const href = `https://personaassets.humza.website${path === '/' ? '/' : path}`;
+    return [['link', { rel: 'canonical', href }]];
+  },
   themeConfig: {
     siteTitle: 'persona5-assets',
     search: {
