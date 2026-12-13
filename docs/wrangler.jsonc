@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "persona5-assets-docs",
+  "account_id": "e6d408ebc85e159e6e22ee963641d342",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": ".vitepress/dist",
+    "not_found_handling": "404-page"
+  }
+}

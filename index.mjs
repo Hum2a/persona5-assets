@@ -1,0 +1,21 @@
+import cjs from './index.js';
+
+export const assetsDir = cjs.assetsDir;
+export const packageDir = cjs.packageDir;
+export const manifest = cjs.manifest;
+export const list = cjs.list;
+export const find = cjs.find;
+export const resolve = cjs.resolve;
+export const absolutePath = cjs.absolutePath;
+export const hasLocalFile = cjs.hasLocalFile;
+export const hasLocalFiles = cjs.hasLocalFiles;
+export const pull = cjs.pull;
+export const fileUrl = cjs.fileUrl;
+export const manifestUrl = cjs.manifestUrl;
+export const authHeaders = cjs.authHeaders;
+export const fetchManifest = cjs.fetchManifest;
+export const DEFAULT_BASE_URL = cjs.DEFAULT_BASE_URL;
+export const MissingKeyError = cjs.MissingKeyError;
+export const artDir = cjs.artDir;
+export const modelsDir = cjs.modelsDir;
+export default cjs;

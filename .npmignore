@@ -1,0 +1,8 @@
+# Belt and braces: the "files" allowlist in package.json is what controls the tarball.
+assets/
+docs/
+scripts/
+node_modules/
+*.tgz
+manifest.v1.backup.json
+.env

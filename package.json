@@ -1,0 +1,47 @@
+{
+  "name": "@hum2a/persona5-assets",
+  "version": "2.0.0",
+  "description": "Persona 5 asset manifest, query API and CLI. Asset files are downloaded from a private, licence-gated store (personal use only).",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Humza Butt",
+  "main": "index.js",
+  "module": "index.mjs",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs",
+      "require": "./index.js",
+      "default": "./index.js"
+    },
+    "./manifest.json": "./manifest.json",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "persona5-assets": "bin/persona5-assets.js"
+  },
+  "files": [
+    "index.js",
+    "index.mjs",
+    "index.d.ts",
+    "lib/",
+    "bin/",
+    "manifest.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build:manifest": "node scripts/build-manifest.js"
+  },
+  "keywords": [
+    "persona5",
+    "assets",
+    "cli"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
