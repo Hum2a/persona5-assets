@@ -2,8 +2,9 @@ import { defineConfig } from 'vitepress';
 
 export default defineConfig({
   title: 'persona5-assets docs',
-  titleTemplate: ':title | persona5-assets docs',
-  description: 'API and CLI reference for the private @hum2a/persona5-assets package.',
+  titleTemplate: ':title · persona5-assets',
+  description:
+    'Manifest, query API and CLI for @hum2a/persona5-assets — licence-gated Persona 5 assets via p5.humza.website.',
   lang: 'en-GB',
   cleanUrls: true,
   lastUpdated: false,
@@ -11,6 +12,13 @@ export default defineConfig({
     ['meta', { name: 'robots', content: 'noindex, nofollow' }],
     ['meta', { name: 'theme-color', content: '#c8102e' }],
   ],
+  transformHead({ pageData }) {
+    const path = pageData.relativePath === 'index.md'
+      ? '/'
+      : `/${pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')}`;
+    const href = `https://personaassets.humza.website${path === '/' ? '/' : path}`;
+    return [['link', { rel: 'canonical', href }]];
+  },
   themeConfig: {
     siteTitle: 'persona5-assets',
     search: {
@@ -24,6 +32,15 @@ export default defineConfig({
       { text: 'Manifest', link: '/manifest' },
       { text: 'Worker', link: '/worker' },
       { text: 'Recipes', link: '/recipes' },
+      {
+        text: 'Links',
+        items: [
+          { text: 'npm package', link: 'https://www.npmjs.com/package/@hum2a/persona5-assets' },
+          { text: 'Worker health', link: 'https://p5.humza.website/health' },
+          { text: 'GitHub', link: 'https://github.com/Hum2a/persona5-assets' },
+          { text: 'Playground', link: 'https://playground.humza.website' },
+        ],
+      },
     ],
     sidebar: [
       {
@@ -46,9 +63,15 @@ export default defineConfig({
         ],
       },
     ],
+    socialLinks: [
+      { icon: 'github', link: 'https://github.com/Hum2a/persona5-assets' },
+      { icon: 'npm', link: 'https://www.npmjs.com/package/@hum2a/persona5-assets' },
+    ],
     outline: { level: [2, 3] },
     footer: {
-      message: 'Personal use only. Assets © ATLUS / SEGA / P-Studio. This site contains no artwork or model files.',
+      message:
+        'Personal use only. Assets © ATLUS / SEGA / P-Studio. Code + manifest only — never commit P5_ASSETS_KEY or asset binaries.',
+      copyright: '© Humza Butt · docs at personaassets.humza.website · API at p5.humza.website',
     },
   },
 });

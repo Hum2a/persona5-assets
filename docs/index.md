@@ -3,8 +3,8 @@ layout: home
 
 hero:
   name: "@hum2a/persona5-assets"
-  text: API & CLI reference
-  tagline: "Look things up and copy snippets: manifest queries, pull downloads and the CLI."
+  text: Manifest · API · CLI
+  tagline: "Code-only npm package for Humza’s private Persona 5 asset vault. Query offline; pull licence-gated files from p5.humza.website."
   actions:
     - theme: brand
       text: Getting started
@@ -15,6 +15,9 @@ hero:
     - theme: alt
       text: CLI
       link: /cli
+    - theme: alt
+      text: Worker
+      link: /worker
 
 features:
   - title: JavaScript API
@@ -43,8 +46,23 @@ import Stats from './.vitepress/theme/components/Stats.vue';
 
 The counts above are generated from `manifest.json` when the site is built. See [Reference values](/values) for the full lists of games, categories, characters and platforms.
 
+| Link | Purpose |
+| --- | --- |
+| [npm](https://www.npmjs.com/package/@hum2a/persona5-assets) | Install `@hum2a/persona5-assets` |
+| [Worker health](https://p5.humza.website/health) | Live API base `https://p5.humza.website` |
+| [GitHub](https://github.com/Hum2a/persona5-assets) | Source (code + manifest only) |
+
+### Related
+
+| Project | URL |
+| --- | --- |
+| Playground | [playground.humza.website](https://playground.humza.website) |
+| One More! | [one-more.humza.website](https://one-more.humza.website) |
+| Take Your Day | [take-your-day.humza.website](https://take-your-day.humza.website) |
+| Humza | [humza.website](https://humza.website) |
+
 ::: warning Personal use only
-All artwork and 3D models are © ATLUS / SEGA / P-Studio. Keep downloaded asset files private. This docs site only contains text and code, never the asset files.
+All artwork and 3D models are © ATLUS / SEGA / P-Studio. Keep downloaded asset files private. This docs site only contains text and code, never the asset files. Never commit `P5_ASSETS_KEY`.
 :::
 
 </div>

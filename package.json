@@ -1,7 +1,7 @@
 {
   "name": "@hum2a/persona5-assets",
   "version": "2.0.0",
-  "description": "Persona 5 asset manifest, query API and CLI. Asset files are downloaded from a private, licence-gated store (personal use only).",
+  "description": "Manifest, query API and CLI for Humza's private Persona 5 asset vault. Code + manifest only; downloads via licence-gated p5.humza.website.",
   "license": "SEE LICENSE IN LICENSE",
   "author": "Humza Butt",
   "repository": {
@@ -40,8 +40,13 @@
   },
   "keywords": [
     "persona5",
+    "persona-5",
     "assets",
-    "cli"
+    "manifest",
+    "cli",
+    "atlus",
+    "cloudflare-worker",
+    "licence-gated"
   ],
   "publishConfig": {
     "access": "public"

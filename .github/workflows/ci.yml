@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Package smoke
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Load package & manifest
+        run: |
+          node -e "
+            const p5 = require('.');
+            if (!p5.manifest?.count) throw new Error('missing manifest.count');
+            if (!Array.isArray(p5.list())) throw new Error('list() failed');
+            if (!String(p5.DEFAULT_BASE_URL).includes('humza')) throw new Error('bad DEFAULT_BASE_URL');
+            console.log('ok', p5.manifest.count, p5.DEFAULT_BASE_URL);
+          "
+
+      - name: CLI help / version / dry-run
+        run: |
+          node bin/persona5-assets.js --help
+          node bin/persona5-assets.js --version
+          node bin/persona5-assets.js games
+          node bin/persona5-assets.js pull /tmp/p5-ci-dry --type art --dry-run --quiet
+
+  docs:
+    name: Docs build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: docs
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: docs/package-lock.json
+
+      - run: npm ci
+      - run: npm run build

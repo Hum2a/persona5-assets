@@ -1,6 +1,6 @@
 # Getting started
 
-`@hum2a/persona5-assets` is a public npm package that ships **code and `manifest.json` only**: no images or models. The manifest lists every Persona 5 artwork and 3D model (names, paths, sizes, image dimensions and SHA-256 checksums). The files themselves live in a private Cloudflare R2 bucket behind a licence-gated Worker, and you download them with `pull` using the owner's licence key.
+`@hum2a/persona5-assets` is a public npm package that ships **code and `manifest.json` only**: no images or models. The manifest lists every Persona 5 artwork and 3D model (names, paths, sizes, image dimensions and SHA-256 checksums). The files themselves live in a private Cloudflare R2 bucket behind the licence-gated Worker at [`p5.humza.website`](https://p5.humza.website/health), and you download them with `pull` using the owner's licence key.
 
 Requirements: **Node.js 18 or newer** (`engines` in `package.json`), because `pull` uses the built-in `fetch`. The package has no runtime dependencies.
 
@@ -22,8 +22,8 @@ Downloads need the licence key. Set it in the `P5_ASSETS_KEY` environment variab
 
 | Variable | Meaning |
 | --- | --- |
-| `P5_ASSETS_KEY` | Licence key, needed to download. Keys start with `p5a_`. |
-| `P5_ASSETS_URL` | Optional API base URL. Default: `https://persona5-assets-api.humzab.workers.dev` |
+| `P5_ASSETS_KEY` | Licence key, needed to download. Keys start with `p5a_`. **Never commit this.** |
+| `P5_ASSETS_URL` | Optional API base URL. Default: `https://p5.humza.website` |
 | `P5_ASSETS_DIR` | Optional local cache folder used by `resolve()`, `absolutePath()` and `copy`. It must contain `art/` and `models/`. Default: `assets/` inside the installed package, which isn't shipped on npm. |
 
 PowerShell (current session only):
