@@ -1,6 +1,6 @@
 # JavaScript API
 
-All exports come from the package root, `@hum2a/persona5-assets`. The examples use CommonJS; the same names work as named ESM imports.
+All exports come from the package root, `@hum2a/persona5-assets`. Remote calls default to [`https://p5.humza.website`](https://p5.humza.website/health). The examples use CommonJS; the same names work as named ESM imports.
 
 ```js
 const p5 = require('@hum2a/persona5-assets');
@@ -251,7 +251,7 @@ Returns `<baseUrl>/v1/manifest`.
 
 ```js
 const p5 = require('@hum2a/persona5-assets');
-console.log(p5.manifestUrl()); // https://persona5-assets-api.humzab.workers.dev/v1/manifest
+console.log(p5.manifestUrl()); // https://p5.humza.website/v1/manifest
 ```
 
 ## authHeaders()
@@ -379,7 +379,7 @@ console.log(p5.packageDir, p5.assetsDir, p5.artDir, p5.modelsDir);
 export declare const DEFAULT_BASE_URL: string;
 ```
 
-`'https://persona5-assets-api.humzab.workers.dev'`. Used when neither `opts.baseUrl` nor `P5_ASSETS_URL` is set.
+`'https://p5.humza.website'`. Used when neither `opts.baseUrl` nor `P5_ASSETS_URL` is set. The older `*.workers.dev` host remains a working alias.
 
 ## MissingKeyError
 

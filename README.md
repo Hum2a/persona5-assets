@@ -1,135 +1,225 @@
-# @hum2a/persona5-assets
+<div align="center">
 
-Manifest, query API and CLI for Humza's Persona 5 asset collection (official artwork plus fan-ripped 3D models).
+# `@hum2a/persona5-assets`
 
-**This package contains no images or models.** It ships only code and `manifest.json` (names, paths, sizes, image dimensions and SHA-256 checksums). The files themselves live in a private Cloudflare R2 bucket behind a licence-gated API. Downloading them needs the owner's private licence key.
+**Manifest · Query API · CLI** for Humza’s private Persona 5 asset vault
 
-> All artwork and models are (c) ATLUS / SEGA / P-Studio. Personal, non-commercial use only. The licence key is personal: never commit it, print it in logs or share it. See [LICENSE](./LICENSE).
+[![npm version](https://img.shields.io/npm/v/%40hum2a%2Fpersona5-assets?style=flat-square&color=c8102e)](https://www.npmjs.com/package/@hum2a/persona5-assets)
+[![Node.js](https://img.shields.io/node/v/%40hum2a%2Fpersona5-assets?style=flat-square)](https://www.npmjs.com/package/@hum2a/persona5-assets)
+[![CI](https://img.shields.io/github/actions/workflow/status/Hum2a/persona5-assets/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/Hum2a/persona5-assets/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/badge/docs-personaassets.humza.website-111111?style=flat-square)](https://personaassets.humza.website)
+[![API](https://img.shields.io/badge/API-p5.humza.website-c8102e?style=flat-square)](https://p5.humza.website/health)
+[![Licence](https://img.shields.io/badge/licence-proprietary-111111?style=flat-square)](./LICENSE)
 
-## Install
+Code + `manifest.json` only — **no images, models or zips ship in this package.**  
+Downloads go through the licence-gated Worker at [`p5.humza.website`](https://p5.humza.website/health).
+
+[Docs](https://personaassets.humza.website) ·
+[Getting started](https://personaassets.humza.website/getting-started) ·
+[API reference](https://personaassets.humza.website/api) ·
+[CLI](https://personaassets.humza.website/cli) ·
+[Worker](https://personaassets.humza.website/worker) ·
+[npm](https://www.npmjs.com/package/@hum2a/persona5-assets)
+
+</div>
+
+---
+
+## 🎯 What & why
+
+| | |
+| --- | --- |
+| **What** | A Node 18+ npm package with a typed query API and `persona5-assets` CLI over a **1,418-entry** manifest (art + 3D model metadata). |
+| **Why** | Keep copyrighted Persona 5 files out of git/npm. Browse offline; pull only what you need at build time with a personal licence key. |
+| **Not included** | Artwork, 3D models, zip archives, or any binary assets. |
+
+> All artwork and models are © ATLUS / SEGA / P-Studio. Personal, non-commercial use only. The licence key is personal — never commit it, print it in logs, or share it. See [LICENSE](./LICENSE).
+
+---
+
+## 📦 Install
 
 ```bash
 npm i @hum2a/persona5-assets
 ```
 
-Needs Node 18 or later (uses the built-in `fetch`). No runtime dependencies.
+Needs **Node 18+** (built-in `fetch`). Zero runtime dependencies.
 
-## Licence key
-
-Set the key as an environment variable. The CLI and API read it from there, so it never appears in your code:
-
-| Variable | Meaning |
-| --- | --- |
-| `P5_ASSETS_KEY` | Licence key (required to download). Starts with `p5a_`. |
-| `P5_ASSETS_URL` | Optional API base URL. Default: `https://persona5-assets-api.humzab.workers.dev` |
-| `P5_ASSETS_DIR` | Optional local cache folder used by `resolve()` and `copy` (must contain `art/` and `models/`). |
-
-PowerShell (current session only):
-
-```powershell
-$env:P5_ASSETS_KEY = Get-Content -Raw C:\Users\Humza\Programming\persona5-assets-worker\LICENCE_KEY.txt
+```bash
+npx persona5-assets --help
+npx persona5-assets --version
 ```
 
-bash:
+---
+
+## 🔑 Licence key setup
+
+Set the key in the environment so it never appears in source:
+
+| Variable | Required | Meaning |
+| --- | --- | --- |
+| `P5_ASSETS_KEY` | for downloads | Licence key (starts with `p5a_`). **Never commit this.** |
+| `P5_ASSETS_URL` | optional | API base URL. Default: `https://p5.humza.website` |
+| `P5_ASSETS_DIR` | optional | Local cache root for `resolve()` / `copy` (must contain `art/` and `models/`). |
+
+<details>
+<summary><strong>bash / zsh</strong></summary>
 
 ```bash
 export P5_ASSETS_KEY="$(cat /path/to/LICENCE_KEY.txt)"
+# or, for a single command:
+P5_ASSETS_KEY=p5a_xxx npx persona5-assets pull ./public/p5 --type art --dry-run
 ```
 
-## CLI
+</details>
+
+<details>
+<summary><strong>PowerShell (current session)</strong></summary>
+
+```powershell
+$env:P5_ASSETS_KEY = Get-Content -Raw $HOME\path\to\LICENCE_KEY.txt
+```
+
+</details>
+
+<details>
+<summary><strong>Cloudflare Pages / Workers Builds</strong></summary>
+
+Add `P5_ASSETS_KEY` as an **encrypted** build variable (Production + Preview). Prefer the env var over `--key` so the key never lands in shell history. Full walkthrough: [Recipes → Cloudflare Pages](https://personaassets.humza.website/recipes#cloudflare-pages-build).
+
+</details>
+
+> `p5a_xxx` in examples is a **placeholder**, not a real key.
+
+---
+
+## ⚡ Quick start
 
 ```bash
-# Download into a project (keeps art/... and models/... folders)
+# Plan a download (no key needed)
+npx persona5-assets pull public/p5 --game "Persona 5 Royal" --type art --dry-run
+
+# Download into a project (needs P5_ASSETS_KEY)
 npx persona5-assets pull public/p5 --game "Persona 5 Royal" --type art
 npx persona5-assets pull public/p5 --character joker --category portraits
 npx persona5-assets pull assets/models --type model --platform PC --extract-models
-npx persona5-assets pull public/p5 --search "key visual" --flat
-npx persona5-assets pull public/p5 --type model --dry-run          # show what would download (no key needed)
-
-# Browse the manifest (works offline, no key needed)
-npx persona5-assets list --game "Persona 5 Royal" --type art
-npx persona5-assets list --character ann --json
-npx persona5-assets games | characters | categories
-npx persona5-assets info <id>
 ```
-
-`pull <dest>` options:
-
-| Flag | Meaning |
-| --- | --- |
-| `--type art\|model`, `--game`, `--character`, `--category`, `--platform`, `--search`, `--exact` | Filters (same as `list`) |
-| `--flat` | Put files straight into `<dest>` (name clashes get ` (2)`) |
-| `--extract-models` | Unzip each model into `<dest>/models/<game folder>/<model name>/` |
-| `--dry-run` | Print the plan only |
-| `--key <key>` | Licence key (prefer `P5_ASSETS_KEY`; a flag can end up in shell history) |
-| `--url <baseUrl>` | Override the API URL |
-| `--concurrency <n>` | Parallel downloads (default 6, max 32) |
-| `--quiet` | Only print the summary |
-
-Every download is checked against the manifest's SHA-256. Files already in `<dest>` with a matching checksum are skipped, so re-running `pull` is cheap. Exit codes: `0` ok, `1` some files failed or the key was rejected, `2` no key set.
-
-`copy <dest>` still exists for a local cache (`P5_ASSETS_DIR`, or `assets/` in a local checkout). It fails with a clear message if the files aren't there.
-
-## API
 
 ```js
 const p5 = require('@hum2a/persona5-assets');
 // or: import p5, { list, pull, fileUrl, authHeaders } from '@hum2a/persona5-assets';
 
-// Query the manifest (offline)
 const royalArt = p5.list({ type: 'art', game: 'Persona 5 Royal' });
-const ann = p5.find(royalArt[0].id);
-
-// Download matching files (reads P5_ASSETS_KEY)
 const result = await p5.pull({ type: 'art', character: 'joker' }, 'public/p5', {
   concurrency: 8,
-  onProgress: ({ done, total }) => console.log(done + '/' + total),
+  onProgress: ({ done, total }) => console.log(`${done}/${total}`),
 });
 console.log(result.downloaded, result.skipped, result.failed);
-
-// Fetch a single file yourself (server-side only, never in browser code)
-const res = await fetch(p5.fileUrl(ann), { headers: p5.authHeaders() });
 ```
+
+Every download is SHA-256-checked against the manifest. Matching files already on disk are skipped, so re-running `pull` is cheap.
+
+---
+
+## 🖥️ CLI reference
+
+```text
+persona5-assets list  [filters] [--json] [--paths]
+persona5-assets pull  <dest> [filters] [--flat] [--extract-models] [--dry-run]
+                      [--concurrency <n>] [--quiet] [--key] [--url]
+persona5-assets copy  <dest> [filters] …   # local cache only
+persona5-assets info  <id|path|filename>
+persona5-assets games | characters | categories
+```
+
+| Flag / command | Meaning |
+| --- | --- |
+| `--type art\|model`, `--game`, `--character`, `--category`, `--platform`, `--search`, `--exact` | Same filters as `list()` |
+| `--flat` | Files go straight into `<dest>` (name clashes get ` (2)`) |
+| `--extract-models` | Unzip models into `<dest>/models/<game>/<name>/` |
+| `--dry-run` | Print the plan only (no key) |
+| `--concurrency <n>` | Parallel downloads (default 6, max 32) |
+| `--quiet` | Summary only |
+| Exit `0` / `1` / `2` | OK · failures / bad key · missing key |
+
+Browse offline (no key):
+
+```bash
+npx persona5-assets list --game "Persona 5 Royal" --type art
+npx persona5-assets list --character ann --json
+npx persona5-assets games
+npx persona5-assets info <id>
+```
+
+Full flag list: **[CLI docs](https://personaassets.humza.website/cli)**.
+
+---
+
+## 📚 JavaScript API
 
 | Export | Description |
 | --- | --- |
-| `manifest` | The full manifest (`{ name, generatedAt, notice, count, extraFiles, assets }`) |
+| `manifest` | Bundled `{ name, generatedAt, notice, count, extraFiles, assets }` |
 | `list(filter?)` | Entries matching `{ type, game, character, category, platform, search, exact }` |
-| `find(idOrPath)` | One entry by id, `assets/...` path or filename |
-| `pull(filter, dest, opts?)` | Download matches. `opts`: `key`, `baseUrl`, `flat`, `extractModels`, `dryRun`, `concurrency`, `retries`, `onProgress`. Returns `{ destDir, total, downloaded, skipped, extracted, extractedFiles, bytes, failed, dryRun }` |
-| `fileUrl(idOrEntry, opts?)` | Remote URL of one asset (needs the auth header) |
-| `manifestUrl(opts?)`, `fetchManifest(opts?)` | Remote manifest |
-| `authHeaders(opts?)` | `{ authorization: 'Bearer <key>' }`, or throws `MissingKeyError` |
-| `resolve(idOrPath)` | Absolute path in the local cache. Throws `P5_NOT_LOCAL` with instructions if the file isn't there |
-| `absolutePath(entry)`, `hasLocalFile(entry)`, `hasLocalFiles()` | Local cache helpers |
-| `assetsDir`, `artDir`, `modelsDir`, `packageDir`, `DEFAULT_BASE_URL` | Paths and constants |
+| `find(idOrPath)` | One entry by id, `assets/...` path, or filename |
+| `pull(filter, dest, opts?)` | Download matches; returns `{ downloaded, skipped, failed, … }` |
+| `fileUrl(idOrEntry, opts?)` | Remote URL (fetch with `authHeaders()` — **server-side only**) |
+| `manifestUrl(opts?)` / `fetchManifest(opts?)` | Remote manifest |
+| `authHeaders(opts?)` | `{ authorization: 'Bearer <key>' }` or throws `MissingKeyError` |
+| `resolve(idOrPath)` | Absolute path in local cache (`P5_NOT_LOCAL` if missing) |
+| `absolutePath` / `hasLocalFile` / `hasLocalFiles` | Local cache helpers |
+| `assetsDir`, `artDir`, `modelsDir`, `packageDir`, `DEFAULT_BASE_URL` | Paths & constants |
 
-Filter matching is case- and punctuation-insensitive and matches whole words inside a value (`character: 'joker'` matches "Joker (Protagonist)"). Because it matches whole words inside the value, `game: 'Persona 5'` also matches "Persona 5 Royal", "Persona 5 Strikers" and the other titles. Use `exact: true` for strict equality, e.g. `list({ game: 'Persona 5', exact: true })` for the original Persona 5 only (on the CLI: `--game "Persona 5" --exact`).
+<details>
+<summary><strong>Filter matching notes</strong></summary>
 
-`find()` and `resolve()` look up a single **file** by id, `assets/...` path or filename. They do not match folders, so `resolve('art/Persona 5/Personas')` fails with `no asset matches`.
+Matching is case- and punctuation-insensitive and uses whole words inside a value (`character: 'joker'` matches “Joker (Protagonist)”). Because of that, `game: 'Persona 5'` also matches Royal, Strikers, and other titles. Use `exact: true` (CLI: `--exact`) for strict equality.
 
-## Cloudflare Pages / Workers Builds recipe
+`find()` / `resolve()` look up a **file**, not a folder.
 
-The key is only needed at **build time**. The pulled files become normal static assets in your build output.
+</details>
 
-1. In the Cloudflare dashboard, open the project, then **Settings > Variables and Secrets** (Build variables for Pages, or Build > Variables for Workers Builds). Add `P5_ASSETS_KEY` as an **encrypted** variable for Production and Preview.
-2. Make sure the build uses Node 18+ (for example set `NODE_VERSION=20`).
-3. Pull before building, in `package.json`:
+Typed signatures & examples: **[API reference](https://personaassets.humza.website/api)** · filter cookbook: **[Filters](https://personaassets.humza.website/filters)**.
 
-```json
-{
-  "scripts": {
-    "assets": "persona5-assets pull public/p5 --game \"Persona 5 Royal\" --type art --quiet",
-    "build": "npm run assets && vite build"
-  }
-}
-```
+---
 
-4. Add `public/p5/` to `.gitignore` so the files are never committed.
-5. Reference them in the app as `/p5/art/Persona 5 Royal/...` (URL-encode spaces).
+## 🧭 Docs & API explorer
 
-Limits to keep in mind: Cloudflare Pages and Workers static assets reject single files over 25 MiB, and a deployment can hold up to 20,000 files. Most model zips are under 25 MiB but a few are not, so pull only the models you need (or use `--extract-models`). Note that anything you put in `public/` is served publicly by your site.
+| Resource | URL |
+| --- | --- |
+| Docs home | [personaassets.humza.website](https://personaassets.humza.website) |
+| Getting started | [/getting-started](https://personaassets.humza.website/getting-started) |
+| JavaScript API explorer | [/api](https://personaassets.humza.website/api) |
+| CLI reference | [/cli](https://personaassets.humza.website/cli) |
+| Worker HTTP API | [/worker](https://personaassets.humza.website/worker) · live health: [p5.humza.website/health](https://p5.humza.website/health) |
+| Manifest schema & values | [/manifest](https://personaassets.humza.website/manifest) · [/values](https://personaassets.humza.website/values) |
+| Build recipes (Vite / Next / Astro / CF Pages) | [/recipes](https://personaassets.humza.website/recipes) |
 
-## Local development cache
+Default Worker base URL: `https://p5.humza.website` (override with `P5_ASSETS_URL`).
 
-In the original checkout (`C:\Users\Humza\Programming\persona5-assets`), `assets/` is a git-ignored local cache and is excluded from the npm tarball by the `files` allowlist. `npm run build:manifest` regenerates `manifest.json` (including SHA-256) from that cache. After changing files, upload them to the bucket before publishing a new manifest.
+---
+
+## 🔗 Related projects
+
+| Project | Link |
+| --- | --- |
+| Motion specimen playground | [playground.humza.website](https://playground.humza.website) · [Hum2a/playground](https://github.com/Hum2a/playground) |
+| One More! — P5-style battle sim | [one-more.humza.website](https://one-more.humza.website) · [Hum2a/one-more](https://github.com/Hum2a/one-more) |
+| Take Your Day — Persona-inspired habits | [take-your-day.humza.website](https://take-your-day.humza.website) · [Hum2a/take-your-day](https://github.com/Hum2a/take-your-day) |
+| Humza’s site | [humza.website](https://humza.website) |
+
+---
+
+## 🤝 Contributing
+
+See **[CONTRIBUTING.md](./CONTRIBUTING.md)**. Short version:
+
+- Docs and code PRs welcome; never commit licence keys, `.env`, asset images, models, or zips.
+- Don’t recreate or redraw characters — this package is metadata + download plumbing only.
+- Run the smoke checks in CI locally: `node -e "require('.')"` and a `--dry-run` pull.
+
+---
+
+## 📄 Licence
+
+Proprietary — see [LICENSE](./LICENSE). Source may be used only with a valid personal licence key from Humza Butt. Asset files remain © ATLUS / SEGA / P-Studio and are for personal, non-commercial use only.

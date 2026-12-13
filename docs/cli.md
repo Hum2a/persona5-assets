@@ -1,6 +1,6 @@
 # CLI reference
 
-The package installs a `persona5-assets` command (`bin/persona5-assets.js`). Run it with `npx` from a project that has the package installed:
+The package installs a `persona5-assets` command (`bin/persona5-assets.js`). Default download API: [`https://p5.humza.website`](https://p5.humza.website/health). Run it with `npx` from a project that has the package installed:
 
 ```bash
 npx persona5-assets --help
@@ -44,7 +44,7 @@ By default, files go to `<destDir>/art/...` and `<destDir>/models/...` (the mani
 | Option | Effect |
 | --- | --- |
 | `--key <key>` | Licence key. Takes priority over `P5_ASSETS_KEY`. Prefer the environment variable, because flags can end up in shell history. |
-| `--url <baseUrl>` | API base URL. Takes priority over `P5_ASSETS_URL`. Default: `https://persona5-assets-api.humzab.workers.dev`. |
+| `--url <baseUrl>` | API base URL. Takes priority over `P5_ASSETS_URL`. Default: `https://p5.humza.website`. |
 | `--concurrency <n>` | Parallel downloads, clamped to 1–32. Default 6. |
 | `--quiet` | No progress or plan output; only the summary (errors are still printed). |
 | `--extract-models` | Unzip each matching model into `<destDir>/models/<game folder>/<model name>/` instead of saving the zip. |
@@ -139,7 +139,7 @@ npx persona5-assets info "Locations - Cafe Leblanc.zip"
   "platform": "PC",
   "sha256": "…",
   "local": null,
-  "url": "https://persona5-assets-api.humzab.workers.dev/v1/file/assets/models/Persona%205%20Tactica%20(PC)/Playable%20Characters%20-%20Toshiro%20Kasukabe.zip"
+  "url": "https://p5.humza.website/v1/file/assets/models/Persona%205%20Tactica%20(PC)/Playable%20Characters%20-%20Toshiro%20Kasukabe.zip"
 }
 ```
 

@@ -3,8 +3,10 @@
 The asset files are stored in a private Cloudflare R2 bucket and served by the Worker `persona5-assets-api`. The default base URL is [`DEFAULT_BASE_URL`](/api#default-base-url):
 
 ```text
-https://persona5-assets-api.humzab.workers.dev
+https://p5.humza.website
 ```
+
+The legacy `https://persona5-assets-api.humzab.workers.dev` host still answers the same API. Prefer the custom domain in new code and docs.
 
 You normally don't call the Worker yourself: [`pull`](/cli#pull) and [`pull()`](/api#pull) do it for you. This page describes the HTTP API for scripts that fetch files directly, for example with [`fileUrl()`](/api#fileurl) and [`authHeaders()`](/api#authheaders).
 
@@ -16,7 +18,7 @@ Every endpoint except `/` and `/health` needs the licence key as a bearer token:
 Authorization: Bearer p5a_xxx
 ```
 
-(`p5a_xxx` is a placeholder, not a real key.) The Worker compares the key with its stored secret.
+(`p5a_xxx` is a placeholder, not a real key.) The Worker compares the key with its stored secret. Never put the key in browser code or commit it.
 
 ## Endpoints
 
@@ -46,20 +48,20 @@ File and manifest responses include:
 
 ```bash
 # Health check (no key)
-curl https://persona5-assets-api.humzab.workers.dev/health
+curl https://p5.humza.website/health
 
 # Remote manifest
 curl -H "Authorization: Bearer $P5_ASSETS_KEY" \
-  https://persona5-assets-api.humzab.workers.dev/v1/manifest -o remote-manifest.json
+  https://p5.humza.website/v1/manifest -o remote-manifest.json
 
 # One file
 curl -H "Authorization: Bearer $P5_ASSETS_KEY" \
-  "https://persona5-assets-api.humzab.workers.dev/v1/file/assets/models/Persona%205%20(PS4)/Locations%20-%20Cafe%20Leblanc.zip" \
+  "https://p5.humza.website/v1/file/assets/models/Persona%205%20(PS4)/Locations%20-%20Cafe%20Leblanc.zip" \
   -o "Cafe Leblanc.zip"
 
 # First 1 KiB of a file
 curl -H "Authorization: Bearer $P5_ASSETS_KEY" -H "Range: bytes=0-1023" \
-  "https://persona5-assets-api.humzab.workers.dev/v1/file/assets/models/Persona%205%20(PS4)/Locations%20-%20Cafe%20Leblanc.zip" -o head.bin
+  "https://p5.humza.website/v1/file/assets/models/Persona%205%20(PS4)/Locations%20-%20Cafe%20Leblanc.zip" -o head.bin
 ```
 
 ```js

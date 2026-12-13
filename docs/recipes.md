@@ -1,6 +1,6 @@
 # Recipes
 
-Browsers can't read files from `node_modules`, and they can't download from the asset Worker either ([no CORS](/worker#cors)). So web apps download the assets they need at build time into their static folder (`public/`), with [`pull`](/cli#pull).
+Browsers can't read files from `node_modules`, and they can't download from the asset Worker ([`p5.humza.website`](https://p5.humza.website/health)) either ([no CORS](/worker#cors)). So web apps download the assets they need at build time into their static folder (`public/`), with [`pull`](/cli#pull).
 
 ::: warning Downloaded files are served publicly
 Anything `pull` puts in `public/` is deployed with the site and served to anyone who can open it. Only download assets into sites that are private or access-protected. Never commit the downloaded files, and never put `P5_ASSETS_KEY` in browser code or in git.
