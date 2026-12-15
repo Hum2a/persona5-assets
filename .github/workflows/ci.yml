@@ -29,6 +29,9 @@ jobs:
             console.log('ok', p5.manifest.count, p5.DEFAULT_BASE_URL);
           "
 
+      - name: Tests
+        run: npm test
+
       - name: CLI help / version / dry-run
         run: |
           node bin/persona5-assets.js --help

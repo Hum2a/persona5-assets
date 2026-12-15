@@ -36,7 +36,8 @@
     "LICENSE"
   ],
   "scripts": {
-    "build:manifest": "node scripts/build-manifest.js"
+    "build:manifest": "node scripts/build-manifest.js",
+    "test": "node --test test/"
   },
   "keywords": [
     "persona5",
